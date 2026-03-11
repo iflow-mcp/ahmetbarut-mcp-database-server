@@ -814,7 +814,7 @@ export class MCPDatabaseServer {
       const settings = configManager.getSettings();
       await this.connectionManager.initializeConnections(settings.databases);
 
-      // Start Web UI server
+      // Start Web UI server only if config store is available
       if (settings.server.webUIEnabled) {
         const store = configManager.getConfigStore();
         if (store) {

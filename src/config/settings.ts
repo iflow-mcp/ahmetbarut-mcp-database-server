@@ -24,8 +24,8 @@ class ConfigManager {
    */
   async loadConfig(): Promise<Settings> {
     try {
-      // Initialize config store if not already done
-      if (!this.configStore) {
+      // Initialize config store if not already done and not disabled
+      if (!this.configStore && process.env.DISABLE_CONFIG_STORE !== 'true') {
         this.configStore = new ConnectionConfigStore();
       }
 
@@ -40,7 +40,8 @@ class ConfigManager {
       logger.info('Configuration loaded successfully', {
         databaseCount: Object.keys(this.settings.databases).length,
         serverPort: this.settings.server.port,
-        databaseNames: Object.keys(this.settings.databases)
+        databaseNames: Object.keys(this.settings.databases),
+        configStoreDisabled: process.env.DISABLE_CONFIG_STORE === 'true'
       });
 
       return this.settings;
